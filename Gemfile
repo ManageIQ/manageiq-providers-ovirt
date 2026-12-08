@@ -8,5 +8,9 @@ gemspec
 # Git. Remember to move these dependencies to your gemspec before releasing
 # your gem to rubygems.org.
 
+# Force nokogiri to be compiled from source in order to use the system's
+# libxml2.
+gem "nokogiri", :force_ruby_platform => true
+
 # Load Gemfile with dependencies from manageiq
 eval_gemfile(File.expand_path("spec/manageiq/Gemfile", __dir__))
