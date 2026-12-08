@@ -15,10 +15,7 @@ permissions:
   contents: read
 jobs:
   ci:
-    # ovirt-engine-sdk has a bug with the libxml2 versio on ubuntu 26.04.
-    # Temporarily pin the runner to ubuntu-24.04
-    # https://github.com/oVirt/ovirt-engine-sdk-ruby/pull/32
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         ruby-version:
@@ -34,6 +31,7 @@ jobs:
         ports:
         - 5432:5432
     env:
+      BUNDLE_BUILD__NOKOGIRI: "--use-system-libraries"
       PGHOST: localhost
       PGPASSWORD: smartvm
     steps:
